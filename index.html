@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Online - El Choripán Correntino</title>
+  <meta name="description" content="Carta online de El Choripán Correntino. Encontrá todos nuestros platos, especialidades y bebidas.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .menu-item { transition: transform 0.2s ease-in-out; }
+    .menu-item:hover { transform: scale(1.02); }
+    .category-btn.active { background-color: #1f2937; color: white; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <!-- Header -->
+  <header class="bg-red-700 text-white p-6 shadow-lg">
+    <h1 class="text-3xl font-bold text-center">El Choripán Correntino</h1>
+    <p class="text-center mt-2">Carta Online</p>
+  </header>
+
+  <!-- Categorías -->
+  <nav class="flex justify-center gap-2 flex-wrap p-4 bg-white shadow">
+    <button onclick="showCategory('casa', this)" class="category-btn active px-4 py-2 rounded-lg font-medium hover:bg-gray-200">De la casa</button>
+    <button onclick="showCategory('especialidades', this)" class="category-btn px-4 py-2 rounded-lg font-medium hover:bg-gray-200">Especialidades</button>
+    <button onclick="showCategory('bebidas', this)" class="category-btn px-4 py-2 rounded-lg font-medium hover:bg-gray-200">Bebidas</button>
+  </nav>
+
+  <!-- Contenido -->
+  <main class="max-w-5xl mx-auto p-6">
+    <!-- De la casa -->
+    <section id="casa" class="category-section grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="menu-item bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-xl font-bold mb-2">Choripán clásico</h3>
+        <p class="text-gray-600">Pan casero, chorizo artesanal y chimichurri.</p>
+        <p class="font-semibold mt-2">$2500</p>
+      </div>
+      <div class="menu-item bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-xl font-bold mb-2">Choripán con queso</h3>
+        <p class="text-gray-600">Chorizo, queso fundido y salsa criolla.</p>
+        <p class="font-semibold mt-2">$2800</p>
+      </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section id="especialidades" class="category-section hidden grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="menu-item bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-xl font-bold mb-2">Lomito completo</h3>
+        <p class="text-gray-600">Pan artesanal, lomo, jamón, queso, lechuga, tomate y huevo.</p>
+        <p class="font-semibold mt-2">$3500</p>
+      </div>
+      <div class="menu-item bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-xl font-bold mb-2">Hamburguesa doble</h3>
+        <p class="text-gray-600">Doble medallón casero, cheddar, panceta y salsa especial.</p>
+        <p class="font-semibold mt-2">$3200</p>
+      </div>
+    </section>
+
+    <!-- Bebidas -->
+    <section id="bebidas" class="category-section hidden grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="menu-item bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-xl font-bold mb-2">Coca-Cola 500ml</h3>
+        <p class="font-semibold">$1200</p>
+      </div>
+      <div class="menu-item bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-xl font-bold mb-2">Agua saborizada 500ml</h3>
+        <p class="font-semibold">$1000</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white p-6 text-center mt-12">
+    <p class="mb-4">📍 Corrientes Capital</p>
+    <div class="flex justify-center gap-4">
+      <a href="https://wa.me/5493794932325" target="_blank"
+         class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-full font-medium transition-colors duration-300">
+         📱 WhatsApp: Hacer Pedido
+      </a>
+      <a href="https://pedidosya.com" target="_blank"
+         class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded-full font-medium transition-colors duration-300">
+         🍔 Delivery: PedidosYa
+      </a>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    function showCategory(categoryId, el) {
+      // Ocultar todas
+      document.querySelectorAll('.category-section').forEach(cat => cat.classList.add('hidden'));
+      // Mostrar seleccionada
+      document.getElementById(categoryId).classList.remove('hidden');
+      // Resetear botones
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+      // Activar el actual
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
+
